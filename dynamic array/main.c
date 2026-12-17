@@ -100,6 +100,44 @@ assert(rc == 0);
   da_free(&arr);
 }
 
+void test_get() {
+  DynamicArray arr;
+
+  int rc = da_init(&arr, 4);
+
+  assert(rc == 0);
+
+  assert(da_push(&arr, 42) == 0);
+
+  assert(da_push(&arr, 10) == 0);
+
+  assert(da_push(&arr, 20) == 0);
+
+  int val;
+
+  assert(da_get(&arr, 0, &val) == 0);
+
+  assert(val == 42);
+
+  assert(da_get(&arr, 1, &val) == 0);
+
+  assert(val == 10);
+
+  assert(da_get(&arr, 2, &val) == 0);
+
+  assert(val == 20);
+
+  assert(da_get(&arr, 100, &val) == 1);
+
+  assert(da_get(&arr, arr.size, &val) == 1);
+
+  assert(da_get(NULL, 0, &val) == 1);  
+
+  assert(da_get(&arr, 0, NULL) == 1);
+
+  da_free(&arr);
+}
+
 void test_errors() {
   assert(da_init(NULL, 5) == 1);
   assert(da_push(NULL, 5) == 1);
@@ -111,6 +149,7 @@ int main () {
   test_capacity_zero();
   test_capacity_four();
   test_doubling();
+  test_get();
   test_errors();
   return 0;
 }

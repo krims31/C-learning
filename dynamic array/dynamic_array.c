@@ -51,6 +51,18 @@ int da_push(DynamicArray *arr, int value) {
   return 0;
 }
 
+int da_get(const DynamicArray *arr, size_t index, int *out) {
+ if (arr == NULL || out == NULL) {
+  return 1;
+ }
+
+ if (index >= arr->size) {
+  return 1;
+ }
+ *out = arr->data[index];
+ return 0; 
+}
+
 void da_free(DynamicArray *arr) {
   if (arr == NULL) {
     return;
