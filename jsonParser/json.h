@@ -16,6 +16,20 @@ typedef enum {
 
 typedef struct JsonValue JsonValue;
 
+typedef enum {
+  JSON_OK = 0,
+  JSON_ERR_MEMORY,
+  JSON_ERR_UNEXPECTED_CHAR,
+  JSON_ERR_UNTERMINATED_STRING,
+  JSON_ERR_INVALID_NUMBER,
+  JSON_ERR_TRAILING_DATA
+} JsonErrorCode;
+
+typedef struct JsonError {
+  JsonErrorCode code;
+  size_t pos;
+} JsonError;
+
 typedef struct JsonPair {
   char *key;
   JsonValue *value;
@@ -31,18 +45,20 @@ struct JsonValue {
     
     struct {
       JsonValue **items;
-      size_t count; 
+      size_t count;
+      size_t capacity; 
     } array;
 
     struct {
       JsonPair *pairs;
       size_t count;
+      size_t capacity;
     } object;
   };
 };
 
 
-JsonValue *json_parse(const char *text); 
+JsonValue *json_parse(const char *text, JsonError *err); 
 void json_free(JsonValue *v);
 char *json_stringify(const JsonValue *v);
 
