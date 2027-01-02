@@ -1,5 +1,6 @@
 #include "json.h"
 #include <stdlib.h>
+
 typedef struct {
   const char *src;
   size_t pos;
@@ -20,6 +21,32 @@ static void skip_whitespace(Parser *p) {
   while (c == ' ' || c == '\t' || c == '\n' || c == '\r') {
     advance(p);
     c = peek(p);
+  }
+}
+
+void set_error(Parser *p, JsonErrorCode code) {
+  if (p->err == NULL)
+    return;
+  if (p->err->code != JSON_OK)
+    return;
+  p->err->code = code;
+  p->err->pos = p->pos;
+}
+
+void json_value() {}
+
+void json_null() {}
+
+void json_true() {}
+
+void json_false() {}
+
+JsonValue *json_parse(const char *text, JsonError *err) {
+  Parser p = {.src = text, .pos = 0, .err = err};
+
+  if (err != NULL) {
+    err->code = JSON_OK;
+    err->pos = 0;
   }
 }
 
